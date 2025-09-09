@@ -1,0 +1,19 @@
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ftonto: <http://iot.uni-trier.de/FTOnto#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?execution ?endTime ?observation ?resultTime ?result
+WHERE {
+  ?execution rdf:type ftonto:ServiceExecution .
+  ?execution ftonto:has_end_time ?endTime .
+
+  ?observation rdf:type ftonto:Light_Barrier_Observation .
+  ?observation ftonto:resultTime ?resultTime .
+  ?observation sosa:hasSimpleResult ?result .
+
+  FILTER (?resultTime = ?endTime && ?result = 0.0)
+}
+
+#find light barrier observations that happens at the end time of executions and filter the ones with 0.0 as result, which means there is nothing on the platform at the end of execution.
