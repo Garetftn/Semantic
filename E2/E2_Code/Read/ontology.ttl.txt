@@ -1,0 +1,388 @@
+@prefix : <http://example.org/airline#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology describing an international airline scenario
+# with airports, flights, trips, customers, and bookings.
+
+### Classes ###
+:Airline a rdfs:Class ;
+    rdfs:comment "Represents the airline operating flights and airports." .
+
+:Airport a rdfs:Class ;
+    rdfs:comment "Represents an airport with IATA code and city." .
+
+:Flight a rdfs:Class ;
+    rdfs:comment "A flight connection between two airports with properties such as duration, plane model, max passengers." .
+
+:Trip a rdfs:Class ;
+    rdfs:comment "A trip booked by a customer consisting of one or more connected flights." .
+
+:Customer a rdfs:Class ;
+    rdfs:comment "A person who books trips with the airline." .
+
+:Booking a rdfs:Class ;
+    rdfs:comment "Represents the booking of a seat for a specific flight within a trip, including class and seat info." .
+
+:SeatClass a rdfs:Class ;
+    rdfs:comment "Business or Economy class seat category." .
+### Object Properties ###
+:operatesAt a rdf:Property ;
+    rdfs:domain :Airline ;
+    rdfs:range :Airport ;
+    rdfs:comment "The airline operates at this airport." .
+
+:locatedIn a rdf:Property ;
+    rdfs:domain :Airport ;
+    rdfs:range rdfs:Literal ;  # city name
+    rdfs:comment "City where the airport is located." .
+
+:hasIATACode a rdf:Property ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:string ;
+    rdfs:comment "IATA code of the airport." .
+
+:managerInCharge a rdf:Property ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Name of the airport manager." .
+
+:employeesCount a rdf:Property ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of employees at the airport." .
+
+:startedOperations a rdf:Property ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:gYear ;
+    rdfs:comment "Year when operations started at the airport." .
+
+:connectsTo a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range :Airport ;
+    rdfs:comment "The airport this flight connects to." .
+
+:flightFrom a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range :Airport ;
+    rdfs:comment "The origin airport of the flight." .
+
+:hasDuration a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range xsd:duration ;
+    rdfs:comment "Duration of the flight." .
+
+:planeModel a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The model of plane used for the flight." .
+
+:maxPassengers a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Maximum passenger capacity." .
+
+:bookedBy a rdf:Property ;
+    rdfs:domain :Trip ;
+    rdfs:range :Customer ;
+    rdfs:comment "Customer who booked the trip." .
+
+:tripStartTime a rdf:Property ;
+    rdfs:domain :Trip ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "Start time of the trip." .
+
+:tripEndTime a rdf:Property ;
+    rdfs:domain :Trip ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "End time of the trip." .
+
+:includesFlight a rdf:Property ;
+    rdfs:domain :Trip ;
+    rdfs:range :Flight ;
+    rdfs:comment "Flights included in the trip, connected in sequence." .
+
+:flightStartTime a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "Start time of the flight." .
+
+:flightEndTime a rdf:Property ;
+    rdfs:domain :Flight ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "End time of the flight." .
+
+:hasPrice a rdf:Property ;
+    rdfs:domain :Trip ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Price of the trip." .
+
+:passportNumber a rdf:Property ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Passport number of the customer." .
+
+:customerName a rdf:Property ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Name of the customer." .
+
+:booksSeat a rdf:Property ;
+    rdfs:domain :Booking ;
+    rdfs:range :SeatClass ;
+    rdfs:comment "Class of seat booked (business or economy)." .
+
+:seatOnFlight a rdf:Property ;
+    rdfs:domain :Booking ;
+    rdfs:range :Flight ;
+    rdfs:comment "The flight for which the seat is booked." .
+
+:partOfTrip a rdf:Property ;
+    rdfs:domain :Booking ;
+    rdfs:range :Trip ;
+    rdfs:comment "The trip this booking belongs to." .
+
+:seatNumber a rdf:Property ;
+    rdfs:domain :Booking ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Seat number assigned." .
+### Seat Classes ###
+:BusinessClass a :SeatClass ;
+    rdfs:comment "Business class seat category." .
+
+:EconomyClass a :SeatClass ;
+    rdfs:comment "Economy class seat category." .
+
+### Airline and Airports ###
+
+:MyAirline a :Airline ;
+    rdfs:comment "Our fictional airline operating between four airports." ;
+    :operatesAt :BerlinAirport, :NewYorkAirport, :RomeAirport, :LondonAirport .
+
+:BerlinAirport a :Airport ;
+    :hasIATACode "BER" ;
+    :locatedIn "Berlin" ;
+    :managerInCharge "Anna Schmidt" ;
+    :employeesCount 350 ;
+    :startedOperations "1995"^^xsd:gYear .
+
+:NewYorkAirport a :Airport ;
+    :hasIATACode "JFK" ;
+    :locatedIn "New York" ;
+    :managerInCharge "John Doe" ;
+    :employeesCount 500 ;
+    :startedOperations "1980"^^xsd:gYear .
+
+:RomeAirport a :Airport ;
+    :hasIATACode "FCO" ;
+    :locatedIn "Rome" ;
+    :managerInCharge "Luca Bianchi" ;
+    :employeesCount 400 ;
+    :startedOperations "1990"^^xsd:gYear .
+
+:LondonAirport a :Airport ;
+    :hasIATACode "LHR" ;
+    :locatedIn "London" ;
+    :managerInCharge "Emily Clark" ;
+    :employeesCount 450 ;
+    :startedOperations "1985"^^xsd:gYear .
+### Flights ###
+
+# Flight URIs include origin and destination codes for clarity
+
+:Flight_BER_JFK a :Flight ;
+    :flightFrom :BerlinAirport ;
+    :connectsTo :NewYorkAirport ;
+    :hasDuration "PT8H"^^xsd:duration ; # 8 hours
+    :planeModel "Boeing 777" ;
+    :maxPassengers 300 .
+
+:Flight_JFK_BER a :Flight ;
+    :flightFrom :NewYorkAirport ;
+    :connectsTo :BerlinAirport ;
+    :hasDuration "PT8H"^^xsd:duration ;
+    :planeModel "Boeing 777" ;
+    :maxPassengers 300 .
+
+:Flight_BER_FCO a :Flight ;
+    :flightFrom :BerlinAirport ;
+    :connectsTo :RomeAirport ;
+    :hasDuration "PT2H"^^xsd:duration ; # 2 hours
+    :planeModel "Airbus A320" ;
+    :maxPassengers 180 .
+
+:Flight_FCO_BER a :Flight ;
+    :flightFrom :RomeAirport ;
+    :connectsTo :BerlinAirport ;
+    :hasDuration "PT2H"^^xsd:duration ;
+    :planeModel "Airbus A320" ;
+    :maxPassengers 180 .
+
+:Flight_BER_LHR a :Flight ;
+    :flightFrom :BerlinAirport ;
+    :connectsTo :LondonAirport ;
+    :hasDuration "PT1H30M"^^xsd:duration ; # 1.5 hours
+    :planeModel "Airbus A319" ;
+    :maxPassengers 150 .
+
+:Flight_LHR_BER a :Flight ;
+    :flightFrom :LondonAirport ;
+    :connectsTo :BerlinAirport ;
+    :hasDuration "PT1H30M"^^xsd:duration ;
+    :planeModel "Airbus A319" ;
+    :maxPassengers 150 .
+
+# ... similarly define flights for other directions (JFK-FCO, FCO-JFK, etc.) for completeness
+
+### Customers ###
+
+:Customer_JohnSmith a :Customer ;
+    :customerName "John Smith" ;
+    :passportNumber "X12345678" .
+
+### Trip 1 ###
+
+:Trip_1 a :Trip ;
+    :bookedBy :Customer_JohnSmith ;
+    :tripStartTime "2025-05-01T00:00:00"^^xsd:dateTime ;
+    :tripEndTime "2025-05-02T20:00:00"^^xsd:dateTime ;
+    :hasPrice "1200.00"^^xsd:decimal ;
+    :includesFlight :Flight_1_1, :Flight_1_2, :Flight_1_3, :Flight_1_4 .
+
+### Flights of Trip 1 with start/end times ###
+
+:Flight_1_1 a :Flight ;
+    :flightFrom :RomeAirport ;
+    :connectsTo :BerlinAirport ;
+    :flightStartTime "2025-05-01T00:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-01T02:00:00"^^xsd:dateTime ;  # 2 hour flight
+    :planeModel "Airbus A320" ;
+    :maxPassengers 180 ;
+    :hasDuration "PT2H"^^xsd:duration .
+
+:Flight_1_2 a :Flight ;
+    :flightFrom :BerlinAirport ;
+    :connectsTo :LondonAirport ;
+    :flightStartTime "2025-05-01T03:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-01T04:30:00"^^xsd:dateTime ;
+    :planeModel "Airbus A319" ;
+    :maxPassengers 150 ;
+    :hasDuration "PT1H30M"^^xsd:duration .
+
+:Flight_1_3 a :Flight ;
+    :flightFrom :LondonAirport ;
+    :connectsTo :NewYorkAirport ;
+    :flightStartTime "2025-05-01T06:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-01T14:00:00"^^xsd:dateTime ;
+    :planeModel "Boeing 777" ;
+    :maxPassengers 300 ;
+    :hasDuration "PT8H"^^xsd:duration .
+
+:Flight_1_4 a :Flight ;
+    :flightFrom :NewYorkAirport ;
+    :connectsTo :BerlinAirport ;
+    :flightStartTime "2025-05-02T16:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-02T20:00:00"^^xsd:dateTime ;
+    :planeModel "Boeing 777" ;
+    :maxPassengers 300 ;
+    :hasDuration "PT4H"^^xsd:duration .  # fictional duration for return flight
+
+### Bookings for each flight in Trip 1 ###
+
+:Booking_1_1 a :Booking ;
+    :partOfTrip :Trip_1 ;
+    :seatOnFlight :Flight_1_1 ;
+    :booksSeat :EconomyClass ;
+    :seatNumber "12A" .
+
+:Booking_1_2 a :Booking ;
+    :partOfTrip :Trip_1 ;
+    :seatOnFlight :Flight_1_2 ;
+    :booksSeat :BusinessClass ;
+    :seatNumber "3B" .
+
+:Booking_1_3 a :Booking ;
+    :partOfTrip :Trip_1 ;
+    :seatOnFlight :Flight_1_3 ;
+    :booksSeat :BusinessClass ;
+    :seatNumber "2D" .
+
+:Booking_1_4 a :Booking ;
+    :partOfTrip :Trip_1 ;
+    :seatOnFlight :Flight_1_4 ;
+    :booksSeat :EconomyClass ;
+    :seatNumber "15C" .
+:Customer_AliceBrown a :Customer ;
+    :customerName "Alice Brown" ;
+    :passportNumber "Y87654321" .
+
+:Trip_2 a :Trip ;
+    :bookedBy :Customer_AliceBrown ;
+    :tripStartTime "2025-05-01T00:00:00"^^xsd:dateTime ;
+    :tripEndTime "2025-05-03T18:00:00"^^xsd:dateTime ;
+    :hasPrice "1000.00"^^xsd:decimal ;
+    :includesFlight :Flight_2_1, :Flight_2_2, :Flight_2_3, :Flight_2_4 .
+
+:Flight_2_1 a :Flight ;
+    :flightFrom :NewYorkAirport ;
+    :connectsTo :BerlinAirport ;
+    :flightStartTime "2025-05-01T00:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-01T08:00:00"^^xsd:dateTime ;
+    :planeModel "Boeing 777" ;
+    :maxPassengers 300 ;
+    :hasDuration "PT8H"^^xsd:duration .
+
+:Flight_2_2 a :Flight ;
+    :flightFrom :BerlinAirport ;
+    :connectsTo :RomeAirport ;
+    :flightStartTime "2025-05-01T10:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-01T12:00:00"^^xsd:dateTime ;
+    :planeModel "Airbus A320" ;
+    :maxPassengers 180 ;
+    :hasDuration "PT2H"^^xsd:duration .
+
+:Flight_2_3 a :Flight ;
+    :flightFrom :RomeAirport ;
+    :connectsTo :LondonAirport ;
+    :flightStartTime "2025-05-02T14:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-02T15:30:00"^^xsd:dateTime ;
+    :planeModel "Airbus A319" ;
+    :maxPassengers 150 ;
+    :hasDuration "PT1H30M"^^xsd:duration .
+
+:Flight_2_4 a :Flight ;
+    :flightFrom :LondonAirport ;
+    :connectsTo :BerlinAirport ;
+    :flightStartTime "2025-05-03T16:00:00"^^xsd:dateTime ;
+    :flightEndTime "2025-05-03T18:00:00"^^xsd:dateTime ;
+    :planeModel "Airbus A319" ;
+    :maxPassengers 150 ;
+    :hasDuration "PT2H"^^xsd:duration .
+
+### Bookings for Trip 2 ###
+
+:Booking_2_1 a :Booking ;
+    :partOfTrip :Trip_2 ;
+    :seatOnFlight :Flight_2_1 ;
+    :booksSeat :EconomyClass ;
+    :seatNumber "22F" .
+
+:Booking_2_2 a :Booking ;
+    :partOfTrip :Trip_2 ;
+    :seatOnFlight :Flight_2_2 ;
+    :booksSeat :EconomyClass ;
+    :seatNumber "19A" .
+
+:Booking_2_3 a :Booking ;
+    :partOfTrip :Trip_2 ;
+    :seatOnFlight :Flight_2_3 ;
+    :booksSeat :BusinessClass ;
+    :seatNumber "1C" .
+
+:Booking_2_4 a :Booking ;
+    :partOfTrip :Trip_2 ;
+    :seatOnFlight :Flight_2_4 ;
+    :booksSeat :EconomyClass ;
+    :seatNumber "14B" .
+

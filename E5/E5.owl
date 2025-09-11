@@ -4140,6 +4140,12 @@ It is actuated horizontally by a motor.</rdfs:comment>
     
 
 
+    <!-- http://www.owl-ontologies.com/mason.owl#Geographic_resource -->
+
+    <owl:Class rdf:about="http://www.owl-ontologies.com/mason.owl#Geographic_resource"/>
+    
+
+
     <!-- http://www.owl-ontologies.com/mason.owl#Handling -->
 
     <owl:Class rdf:about="http://www.owl-ontologies.com/mason.owl#Handling">
@@ -10091,6 +10097,8 @@ If it is pressed the punching machine machine controller stops motor 1 which act
     <owl:NamedIndividual rdf:about="http://iot.uni-trier.de/FTOnto#Postcondition_HBW_1_Status_Of_Light_Barrier_3_Interrupted_True">
         <rdf:type rdf:resource="http://iot.uni-trier.de/FTOnto#Postcondition"/>
         <FTOnto:isCheckedBy rdf:resource="http://iot.uni-trier.de/FTOnto#Service_HBW_Status_Of_Light_Barrier_With_Machine_HBW_1_With_LB_3"/>
+        <FTOnto:requiredKeyInServiceResponse>interrupted</FTOnto:requiredKeyInServiceResponse>
+        <FTOnto:requiredValueInServiceResponse>true</FTOnto:requiredValueInServiceResponse>
     </owl:NamedIndividual>
     
 

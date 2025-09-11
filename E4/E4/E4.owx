@@ -1,0 +1,421 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/gareth/ontologies/2025/5/untitled-ontology-4"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/gareth/ontologies/2025/5/untitled-ontology-4">
+    <Prefix name="" IRI="http://www.semanticweb.org/gareth/ontologies/2025/5/untitled-ontology-4/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="untitled-ontology-4" IRI="http://www.semanticweb.org/gareth/ontologies/2025/5/untitled-ontology-4#"/>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <Literal xml:lang="en">This ontology models general knowledge about sandwiches and their ingredients.
+It distinguishes between sandwich types and ingredient types using a structured class hierarchy.
+Sandwich ingredients are categorized into subclasses: Bread, Sauce, Vegetable, Meat, Fish, and Cheese.
+The object property hasIngredient is used to link sandwiches with their ingredients. Its inverse property isIngredientOf enables bidirectional queries.
+
+Each Sandwich is defined to have exactly two breads, at least two total ingredients, and at least one sauce.
+The subclasses WithoutMeatSandwich and WithoutFishSandwich are defined using universal restrictions to ensure sandwiches in these categories do not contain any Meat or Fish ingredients, respectively.
+The subclass OnlyVegetableSandwich is a special category that belongs to both WithoutMeatSandwich and WithoutFishSandwich.
+
+Three example individuals are defined:
+
+ItalianSandwich: contains ciabatta, baguette, tomato sauce, basil, and mozzarella; belongs to WithoutMeatSandwich and WithoutFishSandwich
+
+ProsciuttoSandwich: contains white bread, baguette, ketchup, prosciutto, and cucumber; belongs to WithoutFishSandwich
+
+SalmonSandwich: contains whole-wheat bread, ciabatta, mayonnaise, salmon, and avocado; belongs to WithoutMeatSandwich
+
+All object property characteristics were carefully selected:
+
+hasIngredient is not functional, not transitive, not symmetric, and not inverse functional, as a sandwich can have many ingredients, and ingredients may appear in several sandwiches.
+
+It is defined as inverse of isIngredientOf for bidirectional queries.
+
+The model was verified using the HermiT reasoner. Class restrictions were checked for logical consistency. OntoGraf was used to visualize the class and individual hierarchy and their object property relations.</Literal>
+    </Annotation>
+    <Declaration>
+        <Class IRI="#Bread"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Cheese"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Fish"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Ingredient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Meat"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OnlyVegetables"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Sandwich"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Sauce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Vegetable"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WithoutFish"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WithoutMeat"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasIngredient"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isIngredientOf"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Avocado"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Baguette"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Basil"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Ciabatta"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Cucumber"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#GreenSalad"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Ketchup"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Mayonnaise"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Mozzarella"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Prosciutto"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Salami"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Salmon"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#TomatoSauce"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Tuna"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#WhiteBread"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#WholeWheat"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#Sandwich"/>
+        <ObjectMinCardinality cardinality="1">
+            <ObjectProperty IRI="#hasIngredient"/>
+            <Class IRI="#Sauce"/>
+        </ObjectMinCardinality>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#Sandwich"/>
+        <ObjectMinCardinality cardinality="4">
+            <ObjectProperty IRI="#hasIngredient"/>
+            <Class IRI="#Ingredient"/>
+        </ObjectMinCardinality>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#Sandwich"/>
+        <ObjectExactCardinality cardinality="2">
+            <ObjectProperty IRI="#hasIngredient"/>
+            <Class IRI="#Bread"/>
+        </ObjectExactCardinality>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#WithoutFish"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasIngredient"/>
+            <ObjectComplementOf>
+                <Class IRI="#Fish"/>
+            </ObjectComplementOf>
+        </ObjectAllValuesFrom>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#WithoutMeat"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasIngredient"/>
+            <ObjectComplementOf>
+                <Class IRI="#Meat"/>
+            </ObjectComplementOf>
+        </ObjectAllValuesFrom>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="#Bread"/>
+        <Class IRI="#Ingredient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cheese"/>
+        <Class IRI="#Ingredient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Fish"/>
+        <Class IRI="#Ingredient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Meat"/>
+        <Class IRI="#Ingredient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OnlyVegetables"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WithoutFish"/>
+            <Class IRI="#WithoutMeat"/>
+        </ObjectIntersectionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Sauce"/>
+        <Class IRI="#Ingredient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Vegetable"/>
+        <Class IRI="#Sandwich"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WithoutFish"/>
+        <Class IRI="#Sandwich"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WithoutMeat"/>
+        <Class IRI="#Sandwich"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#Vegetable"/>
+        <NamedIndividual IRI="#Avocado"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Bread"/>
+        <NamedIndividual IRI="#Baguette"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Vegetable"/>
+        <NamedIndividual IRI="#Basil"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Bread"/>
+        <NamedIndividual IRI="#Ciabatta"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Vegetable"/>
+        <NamedIndividual IRI="#Cucumber"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Vegetable"/>
+        <NamedIndividual IRI="#GreenSalad"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#WithoutFish"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#WithoutMeat"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Sauce"/>
+        <NamedIndividual IRI="#Ketchup"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Sauce"/>
+        <NamedIndividual IRI="#Mayonnaise"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Cheese"/>
+        <NamedIndividual IRI="#Mozzarella"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Meat"/>
+        <NamedIndividual IRI="#Prosciutto"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#WithoutFish"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Meat"/>
+        <NamedIndividual IRI="#Salami"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Fish"/>
+        <NamedIndividual IRI="#Salmon"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#WithoutMeat"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Sauce"/>
+        <NamedIndividual IRI="#TomatoSauce"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Fish"/>
+        <NamedIndividual IRI="#Tuna"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Bread"/>
+        <NamedIndividual IRI="#WhiteBread"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Bread"/>
+        <NamedIndividual IRI="#WholeWheat"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+        <NamedIndividual IRI="#Baguette"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+        <NamedIndividual IRI="#Basil"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+        <NamedIndividual IRI="#Ciabatta"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+        <NamedIndividual IRI="#Mozzarella"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ItalianSandwich"/>
+        <NamedIndividual IRI="#TomatoSauce"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+        <NamedIndividual IRI="#Baguette"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+        <NamedIndividual IRI="#Cucumber"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+        <NamedIndividual IRI="#Ketchup"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+        <NamedIndividual IRI="#Prosciutto"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#ProsciuttoSandwich"/>
+        <NamedIndividual IRI="#WhiteBread"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+        <NamedIndividual IRI="#Avocado"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+        <NamedIndividual IRI="#Ciabatta"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+        <NamedIndividual IRI="#Mayonnaise"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+        <NamedIndividual IRI="#Salmon"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <NamedIndividual IRI="#SalmonSandwich"/>
+        <NamedIndividual IRI="#WholeWheat"/>
+    </ObjectPropertyAssertion>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <ObjectProperty IRI="#isIngredientOf"/>
+    </InverseObjectProperties>
+    <IrreflexiveObjectProperty>
+        <ObjectProperty IRI="#hasIngredient"/>
+    </IrreflexiveObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <Class IRI="#Sandwich"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isIngredientOf"/>
+        <Class IRI="#Ingredient"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasIngredient"/>
+        <Class IRI="#Ingredient"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isIngredientOf"/>
+        <Class IRI="#Sandwich"/>
+    </ObjectPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasIngredient</IRI>
+        <Literal xml:lang="en">Functional:
+
+A sandwich has multiple ingredients.
+
+Inverse Functional:
+An ingredient like ketchup can be used in many sandwiches.
+
+
+Transitive:
+
+If a sandwich has ketchup, and ketchup contains tomatoes, the sandwich doesn’t directly have tomatoes.
+
+Symmetric:
+If a sandwich has prosciutto, prosciutto doesn’t &quot;have&quot; the sandwich.
+
+Irreflexive:
+A sandwich cannot be its own ingredient.</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
