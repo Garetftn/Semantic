@@ -1,0 +1,296 @@
+@prefix ex:   <http://example.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+
+
+
+# --- Classes ---
+ex:Airport a rdfs:Class .
+ex:City a rdfs:Class .
+ex:IATA a rdfs:Class .
+
+# --- Properties ---
+ex:hasIATACode a rdf:Property ;
+    rdfs:domain ex:Airport ;
+    rdfs:range ex:IATA .
+
+ex:isLocatedIn a rdf:Property ;
+    rdfs:domain ex:Airport ;
+    rdfs:range ex:City .
+
+# --- Subclasses of City ---
+ex:Berlin a rdfs:Class ;
+    rdfs:subClassOf ex:City .
+
+ex:NewYork a rdfs:Class ;
+    rdfs:subClassOf ex:City .
+
+ex:Rome a rdfs:Class ;
+    rdfs:subClassOf ex:City .
+
+ex:London a rdfs:Class ;
+    rdfs:subClassOf ex:City .
+
+# --- Subclasses of IATA ---
+ex:BER a rdfs:Class ;
+    rdfs:subClassOf ex:IATA .
+
+ex:JFK a rdfs:Class ;
+    rdfs:subClassOf ex:IATA .
+
+ex:FCO a rdfs:Class ;
+    rdfs:subClassOf ex:IATA .
+
+ex:LHR a rdfs:Class ;
+    rdfs:subClassOf ex:IATA .
+
+# --- Classes ---
+ex:Airline a rdfs:Class .
+ex:Connection a rdfs:Class .
+
+
+# --- Properties ---
+ex:hasEmployee a rdf:Property ;
+    rdfs:domain ex:Airline ;
+    rdfs:range xsd:integer .
+
+ex:hasManager a rdf:Property ;
+    rdfs:domain ex:Airline ;
+    rdfs:range xsd:string .
+
+ex:operatingSince a rdf:Property ;
+    rdfs:domain ex:Airline ;
+    rdfs:range xsd:gYear .
+
+ex:offersConnection a rdf:Property ;
+    rdfs:domain ex:Airline ;
+    rdfs:range ex:Connection .
+
+ex:hasFlightDuration a rdf:Property ;
+    rdfs:domain ex:Connection ;
+    rdfs:range xsd:gYear .
+
+ex:hasPlaneModel a rdf:Property ;
+    rdfs:domain ex:Connection ;
+    rdfs:range xsd:string .
+
+ex:hasMaximumPassengers a rdf:Property ;
+    rdfs:domain ex:Connection ;
+    rdfs:range xsd:integer .
+
+# --- Classes ---
+ex:Trip a rdfs:Class .
+ex:Customer a rdfs:Class .
+
+# --- Properties ---
+
+# Trip has a timestamp (dateTime)
+ex:hasTimestamp a rdf:Property ;
+    rdfs:domain ex:Trip ;
+    rdfs:range xsd:dateTime .
+
+# Trip has a price (decimal for currency)
+ex:hasPrice a rdf:Property ;
+    rdfs:domain ex:Trip ;
+    rdfs:range xsd:decimal .
+
+# Trip is booked by a customer (object property)
+ex:bookedBy a rdf:Property ;
+    rdfs:domain ex:Trip ;
+    rdfs:range ex:Customer .
+
+# Classes
+ex:Flight a rdfs:Class .
+
+# Properties
+
+# Trip consists of Flights
+ex:consistOfFlight a rdf:Property ;
+    rdfs:domain ex:Trip ;
+    rdfs:range ex:Flight .
+
+# Flight has start time 
+ex:hasStartTime a rdf:Property ;
+    rdfs:domain ex:Flight ;
+    rdfs:range xsd:dateTime .
+
+# Flight has end time 
+ex:hasEndTime a rdf:Property ;
+    rdfs:domain ex:Flight ;
+    rdfs:range xsd:dateTime .
+
+# Flight origin
+ex:from a rdf:Property ;
+    rdfs:domain ex:Flight ;
+    rdfs:range ex:Airport .
+
+# Flight destination
+ex:to a rdf:Property ;
+    rdfs:domain ex:Flight ;
+    rdfs:range ex:Airport .
+
+ex:Customer a rdfs:Class .
+
+# Name property for Customer
+ex:hasName a rdf:Property ;
+    rdfs:domain ex:Customer ;
+    rdfs:range xsd:string .
+
+# Passport Number property for Customer
+ex:hasPassportNr a rdf:Property ;
+    rdfs:domain ex:Customer ;
+    rdfs:range xsd:string .
+
+# Seat class
+ex:Seat a rdfs:Class .
+# Property to link Customer to their seat class
+ex:hasSeat a rdf:Property ;
+    rdfs:domain ex:Customer ;
+    rdfs:range ex:Seat .
+
+ex:Economy a rdfs:Class ;
+    rdfs:subClassOf ex:Seat .
+
+ex:Business a rdfs:Class ;
+    rdfs:subClassOf ex:Seat .
+
+##example1
+
+# Customer
+ex:Mustermann rdf:type ex:Customer ;
+    ex:hasName "Mustermann" ;
+    ex:hasPassportNr "A12345678" ;
+    ex:hasSeat ex:Economy .
+
+#Trip
+ex:Trip1 rdf:type ex:Trip ;
+    ex:bookedBy ex:Mustermann ;
+    ex:hasPrice "100"^^xsd:decimal ;
+    ex:hasTimestamp "2025-05-01T00:00:00"^^xsd:dateTime ;
+    ex:hasStartTime "2025-05-01T00:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-06-10T19:00:00"^^xsd:dateTime ;
+    ex:consistOfFlight ( 
+    ex:Flight1
+    ex:Flight2
+    ex:Flight3
+    ex:Flight4
+    ) .
+
+# Flights
+ex:Flight1 rdf:type ex:Flight ;
+    ex:from ex:RomeAirport ;
+    ex:to ex:BerlinAirport ;
+    ex:hasStartTime "2025-05-01T08:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-06-01T10:00:00"^^xsd:dateTime .
+
+ex:Flight2 rdf:type ex:Flight ;
+    ex:from ex:BerlinAirport ;
+    ex:to ex:LondonAirport ;
+    ex:hasStartTime "2025-06-02T12:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-06-02T14:00:00"^^xsd:dateTime .
+
+ex:Flight3 rdf:type ex:Flight ;
+    ex:from ex:LondonAirport ;
+    ex:to ex:NewYorkAirport ;
+    ex:hasStartTime "2025-06-03T16:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-06-04T22:00:00"^^xsd:dateTime .
+
+ex:Flight4 rdf:type ex:Flight ;
+    ex:from ex:NewYorkAirport ;
+    ex:to ex:RomeAirport ;
+    ex:hasStartTime "2025-06-10T09:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-06-10T19:00:00"^^xsd:dateTime .
+
+#example2
+# Customer
+ex:Schmidt rdf:type ex:Customer ;
+    ex:hasName "Schmidt" ;
+    ex:hasPassportNr "B98765432" ;
+    ex:hasSeat ex:Economy .
+
+# Trip
+ex:Trip2 rdf:type ex:Trip ;
+    ex:bookedBy ex:Schmidt ;
+    ex:hasPrice "1500"^^xsd:decimal ;
+    ex:hasTimestamp "2025-07-01T10:00:00"^^xsd:dateTime ;
+    ex:hasStartTime "2025-07-10T06:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-07-21T20:00:00"^^xsd:dateTime ;
+    ex:consistOfFlight (
+        ex:FlightA
+        ex:FlightB
+        ex:FlightC
+        ex:FlightD
+    ) .
+
+# Flights
+ex:FlightA rdf:type ex:Flight ;
+    ex:from ex:LondonAirport ;
+    ex:to ex:RomeAirport ;
+    ex:hasStartTime "2025-07-10T06:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-07-10T08:30:00"^^xsd:dateTime .
+
+ex:FlightB rdf:type ex:Flight ;
+    ex:from ex:RomeAirport ;
+    ex:to ex:BerlinAirport ;
+    ex:hasStartTime "2025-07-15T12:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-07-15T14:00:00"^^xsd:dateTime .
+
+ex:FlightC rdf:type ex:Flight ;
+    ex:from ex:BerlinAirport ;
+    ex:to ex:LondonAirport ;
+    ex:hasStartTime "2025-07-20T16:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-07-20T20:00:00"^^xsd:dateTime .
+
+ex:FlightD rdf:type ex:Flight ;
+    ex:from ex:LondonAirport ;
+    ex:to ex:RomeAirport ;
+    ex:hasStartTime "2025-07-21T16:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-07-21T20:00:00"^^xsd:dateTime .
+
+#example3
+# Customer
+ex:Müller rdf:type ex:Customer ;
+    ex:hasName "Müller" ;
+    ex:hasPassportNr "C3456789" ;
+    ex:hasSeat ex:Business .
+
+# Trip
+ex:Trip3 rdf:type ex:Trip ;
+    ex:bookedBy ex:Müller ;
+    ex:hasPrice "80"^^xsd:decimal ;
+    ex:hasTimestamp "2025-08-05T09:00:00"^^xsd:dateTime ;
+    ex:hasStartTime "2025-08-11T07:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-08-15T22:15:00"^^xsd:dateTime  ;
+    ex:consistOfFlight (
+        ex:FlightX
+        ex:FlightY
+        ex:FlightZ
+        ex:FlightZA
+    ) .
+
+# Flights
+ex:FlightX rdf:type ex:Flight ;
+    ex:from ex:NewYorkAirport ;
+    ex:to ex:LondonAirport ;
+    ex:hasStartTime "2025-08-10T07:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-08-10T19:00:00"^^xsd:dateTime .
+
+ex:FlightY rdf:type ex:Flight ;
+    ex:from ex:LondonAirport ;
+    ex:to ex:RomeAirport ;
+    ex:hasStartTime "2025-08-14T10:00:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-08-15T22:00:00"^^xsd:dateTime .
+
+ex:FlightZ rdf:type ex:Flight ;
+    ex:from ex:RomeAirport ;
+    ex:to ex:NewYorkAirport ;
+    ex:hasStartTime "2025-08-15T22:01:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-08-15T22:10:00"^^xsd:dateTime .
+
+ex:FlightZA rdf:type ex:Flight ;
+    ex:from ex:NewYorkAirport ;
+    ex:to ex:LondonAirport ;
+    ex:hasStartTime "2025-08-15T22:11:00"^^xsd:dateTime ;
+    ex:hasEndTime "2025-08-15T22:15:00"^^xsd:dateTime .
